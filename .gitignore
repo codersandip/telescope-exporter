@@ -1,0 +1,17 @@
+/vendor/
+/composer.lock
+
+.env
+.env.*
+!.env.example
+
+/.idea/
+/.vscode/
+*.sublime-project
+*.sublime-workspace
+
+Thumbs.db
+.DS_Store
+
+/coverage/
+/.phpunit.cache/
