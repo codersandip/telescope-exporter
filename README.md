@@ -21,13 +21,13 @@ codersandip/telescope-exporter
 - Builds full-domain cURL and Postman URLs when Telescope stored a relative request URI.
 - JSON endpoint for integrations or custom UI work.
 - Uses Telescope's configured domain and middleware, so access follows the same Telescope authorization rules.
-- Compatible with Laravel 8, 9, 10, and 11.
+- Compatible with Laravel 8, 9, 10, 11, 12, and 13.
 
 ## Requirements
 
 - PHP 7.3 or newer
-- Laravel 8, 9, 10, or 11
-- Laravel Telescope 4 or 5
+- Laravel 8, 9, 10, 11, 12, or 13
+- Laravel Telescope 4, 5, 6, or 7
 
 Composer will still enforce the PHP and framework requirements of the Laravel and Telescope versions installed in your application.
 
@@ -109,12 +109,12 @@ The default route prefix is `/telescope-api`.
 
 | Method | URI | Description |
 | --- | --- | --- |
-| GET | `/telescope-api/export` | Browser form for pasting a full Telescope request URL |
-| GET | `/telescope-api/export/resolve?telescope_url=...` | Extracts the request UUID and redirects to the export page |
-| GET | `/telescope-api/export/{uuid}` | Browser export page with preview and download buttons |
-| GET | `/telescope-api/export/{uuid}/json` | JSON response containing both cURL and Postman exports |
-| GET | `/telescope-api/export/{uuid}/download/curl` | Downloads a `.sh` file containing the cURL command |
-| GET | `/telescope-api/export/{uuid}/download/postman` | Downloads a Postman Collection v2.1 JSON file |
+| GET | `/telescope-api` | Browser form for pasting a full Telescope request URL |
+| GET | `/telescope-api/resolve?telescope_url=...` | Extracts the request UUID and redirects to the export page |
+| GET | `/telescope-api/{uuid}` | Browser export page with preview and download buttons |
+| GET | `/telescope-api/{uuid}/json` | JSON response containing both cURL and Postman exports |
+| GET | `/telescope-api/{uuid}/download/curl` | Downloads a `.sh` file containing the cURL command |
+| GET | `/telescope-api/{uuid}/download/postman` | Downloads a Postman Collection v2.1 JSON file |
 
 The `{uuid}` value must be the UUID of a Telescope entry where `type` is `request`.
 
@@ -123,7 +123,7 @@ The `{uuid}` value must be the UUID of a Telescope entry where `type` is `reques
 Open the exporter page:
 
 ```text
-/telescope-api/export
+/telescope-api
 ```
 
 Paste the full Telescope request URL, for example:
@@ -135,7 +135,7 @@ https://your-app.test/telescope/requests/00000000-0000-0000-0000-000000000000
 The package extracts the UUID and redirects to:
 
 ```text
-/telescope-api/export/{uuid}
+/telescope-api/{uuid}
 ```
 
 The browser page displays:
@@ -151,7 +151,7 @@ The browser page displays:
 You can also open a UUID directly:
 
 ```text
-/telescope-api/export/{uuid}
+/telescope-api/{uuid}
 ```
 
 When using the pasted URL flow, the package keeps the source domain in the generated links. If Telescope stored a relative URI like `/api/users`, the cURL output will use a full URL like `https://your-app.test/api/users`.
@@ -161,7 +161,7 @@ When using the pasted URL flow, the package keeps the source domain in the gener
 Request:
 
 ```text
-GET /telescope-api/export/{uuid}/json
+GET /telescope-api/{uuid}/json
 ```
 
 Example response:
@@ -234,8 +234,8 @@ Laravel 8 is supported by the package constraints:
 ```json
 {
   "php": "^7.3|^8.0",
-  "illuminate/support": "^8.0|^9.0|^10.0|^11.0",
-  "laravel/telescope": "^4.0|^5.0"
+  "illuminate/support": "^8.0|^9.0|^10.0|^11.0|^12.0|^13.0",
+  "laravel/telescope": "^4.0|^5.0|^6.0|^7.0"
 }
 ```
 

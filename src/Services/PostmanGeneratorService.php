@@ -42,9 +42,12 @@ class PostmanGeneratorService
 
     private function headers(array $content): array
     {
+        $ignoredHeaders = config('telescope-exporter.ignored_headers', ['host']);
+        $ignoredHeaders = array_map('strtolower', $ignoredHeaders);
+
         return collect($content['headers'] ?? [])
-            ->reject(function ($value, $name) {
-                return strtolower((string) $name) === 'host';
+            ->reject(function ($value, $name) use ($ignoredHeaders) {
+                return in_array(strtolower((string) $name), $ignoredHeaders, true);
             })
             ->map(function ($value, $name) {
                 return [

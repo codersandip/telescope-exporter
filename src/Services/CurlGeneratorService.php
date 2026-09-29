@@ -25,9 +25,11 @@ class CurlGeneratorService
     private function headers(array $content): array
     {
         $headers = [];
+        $ignoredHeaders = config('telescope-exporter.ignored_headers', ['host']);
+        $ignoredHeaders = array_map('strtolower', $ignoredHeaders);
 
         foreach (($content['headers'] ?? []) as $name => $value) {
-            if (strtolower((string) $name) === 'host') {
+            if (in_array(strtolower((string) $name), $ignoredHeaders, true)) {
                 continue;
             }
 
